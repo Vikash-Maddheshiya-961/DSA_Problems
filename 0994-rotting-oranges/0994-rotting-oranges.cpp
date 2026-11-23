@@ -1,20 +1,15 @@
 class Solution {
 public:
-    int orangesRotting(vector<vector<int>>& grid) {
+    void bfs(vector<vector<int>>& grid,int r,int c,int& count){
         int m = grid.size();
         int n = grid[0].size();
 
-        vector<vector<int>> Grid = grid;
-
-        int fresh = 0;
         queue<pair<int,int>> q;
+
         for(int i=0;i<m;i++){
             for(int j=0;j<n;j++){
-                if(Grid[i][j] == 2){
+                if(grid[i][j] == 2){
                     q.push({i,j});
-                }
-                else if(Grid[i][j] == 1){
-                    fresh++;
                 }
             }
         }
@@ -22,7 +17,6 @@ public:
         int d_rows[] = {-1,1,0,0};
         int d_cols[] = {0,0,-1,1};
 
-        int minutes = 0;
         while(!q.empty()){
             int size = q.size();
 
@@ -35,21 +29,33 @@ public:
                     int new_row = row + d_rows[k];
                     int new_col = col + d_cols[k];
                     if(new_row >= 0 && new_row < m && new_col >= 0 && new_col < n){
-                        if(Grid[new_row][new_col] == 1){
+                        if(grid[new_row][new_col] == 1){
                             flag = true;
                             q.push({new_row,new_col});
-                            Grid[new_row][new_col] = 2;
-                            fresh--;
+                            grid[new_row][new_col] = 2;
                         }
                     }
                 }
             }
-
-            if(flag == true) minutes++;
+            if(flag == true) count++;
         }
 
-        if(fresh > 0) return -1;
+        return;
+    }
+    int orangesRotting(vector<vector<int>>& grid) {
+        int m = grid.size();
+        int n = grid[0].size();
+
+        vector<vector<int>> Grid = grid;
+
+        int count = 0;
+        bfs(Grid,0,0,count);
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                if(Grid[i][j] == 1) return -1;
+            }
+        }
         
-        return minutes;
+        return count;
     }
 };
